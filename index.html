@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SHOP NẠP ROBLOX GIÁ RẺ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#171717}
+header{background:#111;color:#fff;text-align:center;padding:22px 55px;font-weight:800;font-size:23px;letter-spacing:.3px}
+.menu-btn{position:fixed;right:15px;top:15px;width:45px;height:45px;border:0;border-radius:12px;background:#fff;font-size:25px;z-index:10}
+.drawer{position:fixed;right:-310px;top:0;width:300px;height:100%;background:#fff;z-index:9;box-shadow:-5px 0 20px #0002;padding:80px 20px 20px;transition:.25s;overflow:auto}
+.drawer.open{right:0}
+.drawer h3{margin-top:0}
+.drawer button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;background:#eee;text-align:left;font-size:16px}
+.notice{background:#fff3cd;border:1px solid #ffe08a;padding:14px;border-radius:12px;line-height:1.5}
+main{max-width:620px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #00000010}
+.package{display:flex;justify-content:space-between;align-items:center;border:1px solid #ddd;border-radius:13px;padding:15px;margin:10px 0;cursor:pointer}
+.package.selected{border:2px solid #111}
+.price{font-weight:800;font-size:18px}
+.old{text-decoration:line-through;color:#999;font-size:14px}
+.buy{width:100%;padding:16px;border:0;border-radius:13px;background:#111;color:white;font-size:18px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}
+.modalbox{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:430px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:10px}
+.small{font-size:13px;color:#666;line-height:1.45}
+.success{font-size:18px;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<header>SHOP NẠP ROBLOX GIÁ RẺ</header>
+
+<aside class="drawer" id="drawer">
+  <h3>☰ Menu</h3>
+  <button onclick="home()">🏠 Trang chủ</button>
+  <div class="notice">
+    <b>Thông báo</b><br>
+    Shop Robux Quốc tế và VNG không hỗ trợ ngân hàng/thẻ tín dụng.
+    Demo này không xử lý hoặc kiểm tra mã thẻ thật.
+    Không nên nhập thông tin thẻ thanh toán vào trang không chính thức.
+  </div>
+</aside>
+
+<main id="home">
+  <div class="card">
+    <h2>🔥 Mua Robux Sale 25%</h2>
+    <p class="small">Chọn gói Robux bạn muốn mua.</p>
+
+    <div class="package selected" onclick="selectPackage(this,65,7500)">
+      <div><b>65 Robux</b><br><span class="old">10.000đ</span></div>
+      <div class="price">7.500đ</div>
+    </div>
+
+    <div class="package" onclick="selectPackage(this,150,15000)">
+      <div><b>150 Robux</b><br><span class="old">20.000đ</span></div>
+      <div class="price">15.000đ</div>
+    </div>
+  </div>
+
+  <div class="card" id="selectedCard">
+    <h3>Gói đã chọn</h3>
+    <div style="display:flex;justify-content:space-between">
+      <span id="robux">65 Robux</span><b id="money">7.500đ</b>
+    </div>
+    <br>
+    <button class="buy" onclick="openBuy()">Nhấn để mua</button>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modalbox">
+    <h2>Thông tin đơn hàng</h2>
+    <p>Bạn đang chọn <b id="mRobux">65 Robux</b> — <b id="mMoney">7.500đ</b></p>
+    <input id="username" placeholder="Tên tài khoản Roblox">
+    <button class="buy" onclick="finishOrder()">Xác nhận đơn hàng</button>
+    <p class="small">Đây là bản giao diện demo. Chưa kết nối thanh toán hoặc tự cộng Robux.</p>
+    <button style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px" onclick="closeBuy()">Đóng</button>
+  </div>
+</div>
+
+<div class="modal" id="success">
+  <div class="modalbox">
+    <div class="success">✅ Đặt hàng thành công</div>
+    <p>Đơn hàng đã được ghi nhận.</p>
+    <p>Trong bản demo này, Robux <b>không được cộng tự động</b>. Muốn bán thật cần kết nối hệ thống thanh toán và cơ chế giao hàng hợp lệ.</p>
+    <button class="buy" onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+<script>
+let selectedRobux=65, selectedMoney=7500;
+function toggleMenu(){document.getElementById('drawer').classList.toggle('open')}
+function home(){document.getElementById('drawer').classList.remove('open');scrollTo(0,0)}
+function selectPackage(el,robux,money){
+  document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedRobux=robux;selectedMoney=money;
+  document.getElementById('robux').textContent=robux+' Robux';
+  document.getElementById('money').textContent=money.toLocaleString('vi-VN')+'đ';
+}
+function openBuy(){
+  document.getElementById('mRobux').textContent=selectedRobux+' Robux';
+  document.getElementById('mMoney').textContent=selectedMoney.toLocaleString('vi-VN')+'đ';
+  document.getElementById('modal').classList.add('show');
+}
+function closeBuy(){document.getElementById('modal').classList.remove('show')}
+function finishOrder(){
+  const u=document.getElementById('username').value.trim();
+  if(!u){alert('Vui lòng nhập tên tài khoản Roblox.');return}
+  closeBuy();
+  document.getElementById('success').classList.add('show');
+}
+function closeSuccess(){document.getElementById('success').classList.remove('show')}
+</script>
+</body>
+</html>
